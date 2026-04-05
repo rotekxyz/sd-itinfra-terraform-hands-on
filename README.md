@@ -170,19 +170,42 @@ cd ~/terraform-demo
 curl -O https://raw.githubusercontent.com/rotekxyz/sd-itinfra-terraform-hands-on/refs/heads/main/main.tf
 ~~~
 
-ファイルが作成されたことを確認します。
+ファイルがダウンロードできたことを確認します。
 
 ~~~bash
-ls -l main.tf
+cat main.tf
 ~~~
 
 出力例：
 ~~~bash
-~ $ ls -l main.tf
--rw-r--r-- 1 cloudshell-user cloudshell-user 4183 Jan  1 00:00 main.tf
+~ $ cat main.tf
+# ------------------------------------------------------------
+# Terraform / AWS Provider
+# ------------------------------------------------------------
+# 利用するAWS providerのバージョンを定義
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
+# ... 中略 (omitted) ...
+
+# ------------------------------------------------------------
+# Output
+# ------------------------------------------------------------
+
+# 作成されたEC2インスタンスID
+# Session Manager接続時の確認に利用
+output "instance_id" {
+  value = aws_instance.instance.id
+}
 ~~~
 
-`main.tf`が表示されれば、Terraformコードの準備は完了です。
+`main.tf`の中身が表示されれば、Terraformコードの準備は完了です。
 
 ## AWSが自動生成するデフォルトリソースについて
 
