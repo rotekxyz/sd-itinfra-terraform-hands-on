@@ -93,7 +93,7 @@ CloudShellにはTerraformがプリインストールされていないため、�
 mkdir -p ~/.local/bin
 ~~~
 
-### ダウンロード（https://developer.hashicorp.com/terraform/downloadsで最新版を確認）
+### ダウンロード（https://developer.hashicorp.com/terraform/downloads で最新版を確認）
 ~~~bash
 wget https://releases.hashicorp.com/terraform/1.14.6/terraform_1.14.6_linux_amd64.zip
 ~~~
